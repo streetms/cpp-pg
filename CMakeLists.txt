@@ -4,6 +4,7 @@ find_package(Boost REQUIRED)
 find_package(libpqxx REQUIRED)
 
 add_library(cpppg
+    src/Database.cpp
     src/ConnectionPool.cpp
     src/Connection.cpp
     src/Result.cpp
@@ -20,9 +21,9 @@ target_include_directories(cpppg
         $<INSTALL_INTERFACE:include>
 )
 if(TARGET Boost::headers)
-    target_link_libraries(cpppg PUBLIC Boost::headers)
+    target_link_libraries(cpppg PRIVATE Boost::headers)
 elseif(TARGET Boost::boost)
-    target_link_libraries(cpppg PUBLIC Boost::boost)
+    target_link_libraries(cpppg PRIVATE Boost::boost)
 endif()
 
 target_link_libraries(cpppg
