@@ -1,0 +1,5 @@
+sources:
+  "0.1.0":
+    url: "https://github.com/streetms/cpp-pg/archive/refs/tags/v0.1.0.tar.gz"
+    sha256: "875a98f9e6fffd60cf01f87c9f1b07696bb9b377733dbff3d056dd9a9b9e0687"
+    strip_root: true

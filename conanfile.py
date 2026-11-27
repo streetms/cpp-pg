@@ -1,6 +1,7 @@
 from conan import ConanFile
 from conan.tools.build import check_min_cppstd
 from conan.tools.cmake import CMake, CMakeDeps, CMakeToolchain, cmake_layout
+from conan.tools.files import get
 
 
 class CppPgConan(ConanFile):
@@ -17,7 +18,6 @@ class CppPgConan(ConanFile):
         "fPIC": True,
         "boost/*:header_only": True,
     }
-    exports_sources = "CMakeLists.txt", "include/*", "src/*"
 
     def config_options(self):
         if self.settings.os == "Windows":
@@ -42,6 +42,9 @@ class CppPgConan(ConanFile):
 
     def layout(self):
         cmake_layout(self)
+
+    def source(self):
+        get(self, **self.conan_data["sources"][self.version])
 
     def generate(self):
         CMakeDeps(self).generate()
